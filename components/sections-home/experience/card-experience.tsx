@@ -29,27 +29,70 @@ interface CardExperienceProps extends React.HTMLProps<HTMLDivElement> {
     | "work";
 }
 
+const MD_BREAKPOINT_PX = 768;
+// Two full preview lines plus the paragraph's bottom padding.
+const COLLAPSED_PREVIEW_MOBILE_PX = 54;
+const COLLAPSED_PREVIEW_MD_PX = 44;
+
+function getCollapsedPreviewHeight() {
+  if (typeof window === "undefined") {
+    return COLLAPSED_PREVIEW_MOBILE_PX;
+  }
+
+  return window.innerWidth >= MD_BREAKPOINT_PX
+    ? COLLAPSED_PREVIEW_MD_PX
+    : COLLAPSED_PREVIEW_MOBILE_PX;
+}
+
 const CardExperience = React.forwardRef<HTMLDivElement, CardExperienceProps>(
   ({ children, title, text, icon, ...props }, ref) => {
     const [isExpanded, setIsExpanded] = React.useState(false);
     const [showReadMore, setShowReadMore] = React.useState(false);
+    const [contentHeight, setContentHeight] = React.useState(0);
     const contentRef = React.useRef<HTMLDivElement>(null);
-    const truncatedHeight = 50;
+    const previewRef = React.useRef<HTMLDivElement>(null);
 
-    // Improved content height check
+    const measureOverflow = React.useCallback(() => {
+      const content = contentRef.current;
+      const preview = previewRef.current;
+      if (!content || !preview) return;
+
+      const fullHeight = content.scrollHeight;
+      setContentHeight(fullHeight);
+
+      if (isExpanded) {
+        setShowReadMore(fullHeight > getCollapsedPreviewHeight() + 1);
+        return;
+      }
+
+      setShowReadMore(preview.scrollHeight > preview.clientHeight + 1);
+    }, [isExpanded]);
+
     React.useEffect(() => {
-      const checkHeight = () => {
-        if (contentRef.current) {
-          const fullHeight = contentRef.current.scrollHeight;
-          setShowReadMore(fullHeight > truncatedHeight + 20); // Added buffer for better detection
-        }
-      };
+      setIsExpanded(false);
+    }, [text, title]);
 
-      checkHeight();
-      // Re-check on window resize
-      window.addEventListener("resize", checkHeight);
-      return () => window.removeEventListener("resize", checkHeight);
-    }, [text]);
+    React.useEffect(() => {
+      measureOverflow();
+
+      const content = contentRef.current;
+      const preview = previewRef.current;
+      const resizeObserver =
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(() => measureOverflow())
+          : null;
+
+      if (content) resizeObserver?.observe(content);
+      if (preview) resizeObserver?.observe(preview);
+
+      window.addEventListener("resize", measureOverflow);
+      void document.fonts?.ready.then(measureOverflow);
+
+      return () => {
+        resizeObserver?.disconnect();
+        window.removeEventListener("resize", measureOverflow);
+      };
+    }, [text, title, measureOverflow]);
 
     React.useEffect(() => {
       const handleScroll = () => {
@@ -67,16 +110,13 @@ const CardExperience = React.forwardRef<HTMLDivElement, CardExperienceProps>(
         {...props}
         ref={ref}
         className={clsx(
-          "sticky top-10 flex flex-col rounded-2xl border-[1px] border-black/20 bg-gray p-[15px] transition-all duration-500 ease-in-out md:top-[200px] md:p-2",
-          isExpanded
-            ? "h-auto min-h-[220px] md:min-h-[245px]"
-            : "h-[220px] md:h-[245px]"
+          "sticky top-10 flex h-auto min-h-[220px] flex-col rounded-2xl border-[1px] border-black/20 bg-gray p-[15px] transition-all duration-500 ease-in-out md:top-[200px] md:min-h-[245px] md:p-2"
         )}
       >
-        <div className="flex gap-1 md:gap-2">
+        <div className="flex shrink-0 gap-1 md:gap-2">
           <div
             className={clsx(
-              "flex h-[65px] w-[65px] items-center justify-center rounded-lg bg-softBlack p-1",
+              "flex h-[65px] w-[65px] shrink-0 items-center justify-center rounded-lg bg-softBlack p-1",
               styles.icon
             )}
           >
@@ -100,8 +140,8 @@ const CardExperience = React.forwardRef<HTMLDivElement, CardExperienceProps>(
               <WorkIcon />
             ) : null}
           </div>
-          <div className="flex flex-col">
-            <h4 className="mb-1 text-18 font-medium text-black md:text-20">
+          <div className="flex min-w-0 flex-1 flex-col">
+            <h4 className="mb-1 text-18 leading-24 font-medium text-black md:text-20 md:leading-26">
               {title}
             </h4>
             <div className="flex flex-wrap gap-1">{children}</div>
@@ -110,17 +150,20 @@ const CardExperience = React.forwardRef<HTMLDivElement, CardExperienceProps>(
 
         {/* Text section with Read More functionality */}
         <div
-          className="relative overflow-hidden pt-1 transition-all duration-500 ease-in-out"
-          style={{
-            maxHeight: isExpanded
-              ? // @ts-ignore
-                `${contentRef?.current?.scrollHeight + 100 || 1000}px`
-              : `${truncatedHeight}px`,
-          }}
+          ref={previewRef}
+          className={clsx(
+            "relative mt-1 shrink-0 overflow-hidden transition-[max-height] duration-500 ease-in-out",
+            !isExpanded && "max-h-[54px] md:max-h-[44px]"
+          )}
+          style={
+            isExpanded
+              ? { maxHeight: `${Math.max(contentHeight, 1) + 24}px` }
+              : undefined
+          }
         >
           <div ref={contentRef} className="transition-all duration-500">
             <Paragraph
-              className="flex h-full items-center pb-[5px] pr-1 md:items-end"
+              className="pr-1 pb-[5px]"
               size="sm"
               color="black"
               fontWeight="light"
