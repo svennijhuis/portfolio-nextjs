@@ -17,8 +17,6 @@ const Contact = () => {
             <AnimatedTextWord
               text="Let's Connect!"
               className="mr-1 uppercase"
-              darkWords={[false, true]}
-              marginView="-30% 0% -25% 0%"
               loadingHeight="min-h-[40px] md:min-h-[50px]"
             />
           </H3>

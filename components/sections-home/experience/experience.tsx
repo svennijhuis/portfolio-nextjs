@@ -182,7 +182,6 @@ const Experience = () => {
                   text="Skills, Experience, Education"
                   className="mr-1 uppercase"
                   darkWords={[false, true, false]}
-                  marginView="-30% 0% -25% 0%"
                   loadingHeight="min-h-[80px] md:min-h-[100px]"
                 />
               </H3>

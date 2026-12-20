@@ -15,7 +15,6 @@ const HeroHome = () => {
               text="Hi, I'M SVEN. I BUILD SOFTWARE."
               className="mr-[10px] md:mr-3"
               darkWords={[true, false, false, false, false, true]}
-              marginView="-15% 0% -15% 0%"
               loadingHeight="min-h-[120px] md:min-h-[220px]"
             />
           </H1>

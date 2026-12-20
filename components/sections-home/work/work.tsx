@@ -79,7 +79,6 @@ const Work = () => {
               text="My work in Web Development"
               className="mr-1 uppercase"
               darkWords={[true, true, false, false]}
-              marginView="-30% 0% -25% 0%"
               loadingHeight="min-h-[80px] md:min-h-[100px]"
             />
           </H3>
