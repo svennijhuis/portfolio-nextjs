@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Sven Nijhuis",
-    locale: "en",
+    locale: "en_US",
     title: "Sven Nijhuis",
     description:
       "Backend developer in Hoorn. I work with C# and .NET on Azure. I also do AI engineering.",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sven Nijhuis",
     description:
-      "Backend developer in Hoorn. I work with C# and .NET on Azure, and with AI engineering.",
+      "Backend developer in Hoorn. I work with C# and .NET on Azure. I also do AI engineering.",
     images: openGraphImage.images,
   },
   category: "technology portfolio",

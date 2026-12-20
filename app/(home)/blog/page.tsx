@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     ...openGraphImage,
     type: "website",
     url: "/blog",
+    siteName: "Sven Nijhuis",
+    locale: "en_US",
     title: "Blog | Sven Nijhuis",
     description: "Notes on web development, tooling and the things I build.",
   },
