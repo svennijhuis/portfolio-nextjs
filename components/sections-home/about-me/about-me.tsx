@@ -47,14 +47,7 @@ const AboutMe = () => {
           >
             My day-to-day work is C# and .NET on Azure. At Transavia I build
             backend applications and APIs for boarding pass, baggage drop-off
-            and Flying Blue. I also build automations for a code factory:
-            GitHub agentic workflow templates on self-hosted runners,
-            sandboxes and network policies, with strict identity and
-            least-privilege permissions. I build MCP services with domain
-            knowledge and scoped access control, plus agent skills for an
-            internal plugin marketplace for AI providers, skills and agents. I
-            verify agent-written code with TLA+, linting rules and automated
-            tests.
+            and Flying Blue. I also apply AI tooling to engineering workflows.
             <br />
             <br />
             nstack is my open source set of agent skills, including code

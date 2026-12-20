@@ -42,8 +42,7 @@ const HeroHome = () => {
             >
               At Transavia I build backend applications and APIs in C# and
               .NET on Azure. I maintain those resources with Bicep and CI/CD.
-              I also build automations for a code factory, give AI demos and
-              help organise the AI guild.
+              I also apply AI tooling to engineering workflows.
             </Paragraph>
             <div className="flex gap-2 md:gap-3">
               <LinkStyling

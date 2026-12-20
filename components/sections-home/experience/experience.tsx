@@ -28,14 +28,14 @@ const WorkExperience: Card[] = [
   {
     title: "Backend Developer, Transavia",
     icon: "work",
-    text: "June 2025 to present. I build highly scalable backend applications and APIs in C# and .NET on Azure for boarding pass, baggage drop-off and Flying Blue. I maintain the Azure resources with Bicep and CI/CD, with a focus on production stability and GDPR-aware delivery. I build automations for a code factory: GitHub agentic workflow templates on self-hosted runners, sandboxes and network policies, with strict identity and least-privilege permissions. I build MCP services with domain knowledge and scoped access control, plus agent skills for an internal plugin marketplace for AI providers, skills and agents. I verify agent-written code with TLA+, linting rules and automated tests for direct feedback before shipping. I work out the architecture for a safe path to production for vibe-coded applications, including how a code factory can play a major role. I challenge the security team on working safely with AI, help partners try proofs of concept, give AI demos and help organise and improve the AI guild.",
+    text: "June 2025 to present. I build scalable backend applications and APIs in C# and .NET on Azure for boarding pass, baggage drop-off and Flying Blue. I maintain the Azure resources with Bicep and CI/CD, with a focus on production stability and GDPR-aware delivery. I also apply AI tooling to engineering workflows.",
     subjectArray: ["C#", ".NET", "Azure", "Bicep", "CI/CD"],
   },
   {
     title: "Backend Developer, Auto.nl",
     icon: "work",
-    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, plus basic backend work in Rust. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
-    subjectArray: [".NET", "C#", "MongoDB", "Azure", "Rust (basics)"],
+    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, plus foundational backend work in Rust. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
+    subjectArray: [".NET", "C#", "MongoDB", "Azure", "Rust fundamentals"],
   },
   {
     title: "Frontend Developer, Auto.nl",
@@ -112,7 +112,7 @@ const Skills: Card[] = [
   {
     title: "AI engineering",
     icon: "development",
-    text: "At Transavia I build code factory automations, MCP services and agent skills for an internal plugin marketplace. I verify agent-written code with TLA+, linting rules and automated tests. I work out a safe path to production for vibe-coded applications. nstack is my open source set of agent skills, including code audits, test design and state-flow checks with TLA+, for Claude Code, Codex, Cursor and GitHub Copilot.",
+    text: "I apply AI tooling to engineering workflows. I verify agent-written code with TLA+, linting rules and automated tests. nstack is my open source set of agent skills, including code audits, test design and state-flow checks with TLA+, for Claude Code, Codex, Cursor and GitHub Copilot.",
     subjectArray: [
       "Agentic workflows",
       "MCP",
@@ -134,10 +134,10 @@ const Skills: Card[] = [
     ],
   },
   {
-    title: "Rust (basics)",
+    title: "Rust fundamentals",
     icon: "development",
-    text: "I have Rust basics. At Auto.nl I did basic backend work in Rust next to .NET.",
-    subjectArray: ["Rust (basics)"],
+    text: "I have a working knowledge of Rust fundamentals. At Auto.nl I did foundational backend work in Rust next to .NET.",
+    subjectArray: ["Rust fundamentals"],
   },
   {
     title: "TypeScript, Node.js and Python",
