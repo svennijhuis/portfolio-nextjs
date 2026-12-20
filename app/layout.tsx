@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "Sven Nijhuis | %s",
   },
   description:
-    "Backend developer in Hoorn. I work with C# and .NET on Azure, and with AI engineering.",
+    "Backend developer in Hoorn. I work with C# and .NET on Azure. I also do AI engineering.",
   applicationName: "Sven Nijhuis portfolio",
   referrer: "origin-when-cross-origin",
   keywords: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     ...openGraphImage,
     title: "Sven Nijhuis",
     description:
-      "Backend developer in Hoorn. I work with C# and .NET on Azure, and with AI engineering.",
+      "Backend developer in Hoorn. I work with C# and .NET on Azure. I also do AI engineering.",
   },
   category: "technology portfolio",
 };

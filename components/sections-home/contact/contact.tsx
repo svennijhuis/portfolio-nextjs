@@ -30,8 +30,8 @@ const Contact = () => {
               fontWeight="light"
             >
               I'm always interested in new opportunities and collaborations.
-              Don't hesitate to get in touch with me by e-mail or connect with
-              me on LinkedIn. I look forward to hear from you!
+              Get in touch by e-mail or connect with me on LinkedIn. I look
+              forward to hearing from you.
             </Paragraph>
             <div className="mt-2 flex flex-wrap gap-2 md:mt-3 ">
               <LinkStyling

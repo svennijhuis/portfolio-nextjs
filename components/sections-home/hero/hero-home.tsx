@@ -29,7 +29,7 @@ const HeroHome = () => {
               fontWeight="medium"
             >
               I'm a backend developer based in Hoorn. I work with C# and
-              .NET on Azure, and with AI engineering.
+              .NET on Azure. I also do AI engineering.
             </Paragraph>
           </InViewFadeIn>
         </article>
@@ -41,10 +41,10 @@ const HeroHome = () => {
               color="black"
               fontWeight="light"
             >
-              At Transavia I build backend services in C# and .NET, and I
-              maintain the Azure resources with Bicep and CI/CD. I also build
-              GitHub agentic workflows, give AI demos, and help organise the
-              AI guild.
+              At Transavia I build backend applications and APIs in C# and
+              .NET on Azure. I maintain those resources with Bicep and CI/CD.
+              I also build automations for a code factory, give AI demos and
+              help organise the AI guild.
             </Paragraph>
             <div className="flex gap-2 md:gap-3">
               <LinkStyling
