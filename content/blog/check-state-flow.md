@@ -1,58 +1,86 @@
 ---
 title: "AI writes code fast. Verification is the real bottleneck."
-description: "Verifying AI-written code is the real problem today. Here is one concrete tool I built for it: Nstack's check-state-flow, which generates an SVG state map of your app, explains every timing bug in plain English and helps you fix it before launch."
+description: "Verifying AI-written code is the real bottleneck today. Nstack's check-state-flow tests every order of events in under a second, generates an SVG map of your app and explains every timing bug in plain English."
 date: "2026-12-20"
 cover: "/blog/check-state-flow/example-3-last-item-oversell.png"
-tags: ["nstack", "model-checking", "agents", "testing"]
+tags: ["nstack", "agents", "testing", "verification"]
 ---
 
-AI coding agents can write a new feature, its database changes and its unit tests in minutes. Trusting that code before real users hit it is the hard part.
+AI coding agents can write a feature, its database changes and its tests in minutes.
 
-Ordinary unit tests and pull request reviews check the happy path. They miss timing bugs, where two normal actions happen in an unlucky order.
+Trusting that code before real users hit it is the hard part.
 
-This is one concrete solution I built for that problem: `check-state-flow` in [Nstack](https://github.com/svennijhuis/nstack). Point your coding agent at a flow in your app, such as an order, a payment or a booking. In milliseconds, the skill tests every possible order of events, automatically generates an SVG diagram of every reachable state and explains each bug it finds in plain English.
+Ordinary unit tests and pull request reviews check the happy path (the normal order where everything goes right). They miss timing bugs, where two normal actions happen in an unlucky order.
 
-## Example 1: Last item in stock, two customers click Buy at the same time
-
-Your shop has 1 item left. Anna clicks **Buy**. At the same moment Ben clicks **Buy**. Both orders check "Is there still stock? Yes!" before the stock count goes down.
-
-Normal tests pass every time. If Anna buys first, the item goes to Anna. If Ben buys first, it goes to Ben. When both click at once, both orders go through and your shop sells an item it does not have. `check-state-flow` explored all 9 reachable states in under 50 milliseconds, generated this exact SVG diagram and explained how the stock rule (`NeverOversellStock`) breaks:
+So I built `check-state-flow` in [Nstack](https://github.com/svennijhuis/nstack), my open-source toolkit of skills for AI coding agents. Point your agent at any flow in your app. In under a second, the skill tests every possible order of events, automatically generates an SVG diagram of every reachable state and explains each bug it finds in plain English.
 
 ![SVG flow diagram generated automatically by the check-state-flow skill showing how two customers buying the last item at the same time oversells the stock](/blog/check-state-flow/example-3-last-item-oversell.png)
 
-The safe paths end in **Sold to Anna** or **Sold to Ben**. The blue path down the middle shows how both see 1 in stock and end in the red **Sold twice, only 1 in stock** box, leaving you with a cancelled order and an unhappy customer. You do not draw this chart yourself: the skill generates the SVG straight from the check and walks you through what broke.
+## The problem: normal tests miss unlucky timing
 
-## Example 2: Customer cancels while the warehouse ships
+Look at the diagram above. That is an SVG generated straight by `check-state-flow` for a flow almost every web shop has: the last item in stock.
 
-The same pattern breaks everyday order flows. A customer has a **Paid** order. Two actions can happen next: the customer clicks **Cancel** for a refund, or the warehouse clicks **Ship**. Both check "Is this order still Paid? Great, go ahead."
+Your shop has 1 item left. Anna clicks **Buy**. At the exact same moment Ben clicks **Buy**. Both orders check "Is there still stock? Yes!" before the stock count drops to zero.
 
-When both happen at the same moment, both sides see **Paid** and break the rule that an order can never be both shipped and refunded (`NeverShipAndRefund`). Here is the SVG that `check-state-flow` generates for that flow:
+If Anna buys first, the item goes to Anna. If Ben buys first, the item goes to Ben. Normal tests pass every single time.
 
-![SVG flow diagram generated automatically by the check-state-flow skill showing how a customer cancelling while the warehouse ships ends in Shipped and refunded](/blog/check-state-flow/example-1-cancel-vs-ship.png)
+When both click at once, both orders go through and your shop sells an item it does not have. The safe paths sit on the left and right. The blue path down the middle shows the exact sequence that lands in the red **Sold twice, only 1 in stock** box, breaking the stock rule (`NeverOversellStock`).
 
-The two safe paths sit on the sides. The blue path runs straight into the red **Shipped and refunded** box, where the customer gets the refund and the package for free. The exact same bug class shows up on payment retries too: a customer taps **Pay** twice on a slow phone connection and gets charged twice.
+You do not draw this chart yourself. The skill generates the SVG automatically and explains every bug path in plain English.
+
+The same bug class shows up everywhere:
+
+- **Cancelled order still ships.** A customer clicks **Cancel** while the warehouse clicks **Ship**. Both see **Paid**, so the customer gets the refund and the package for free.
+- **Double charge on retry.** A customer taps **Pay** on a slow phone connection and retries while the first payment is still running. Both attempts see **Unpaid** and charge the card twice.
 
 ## Once you can see the bug, you can fix it
 
-That generated SVG and plain-English explanation are the whole point. Timing bugs are hard to fix when they are buried inside five files of code and nobody can picture how they happen. Once `check-state-flow` shows you the exact sequence that turns a box red and explains why the rule broke, you do not have to guess what went wrong.
+Timing bugs are hard to fix when they are buried across five files and nobody can picture how they happen.
 
-You hand that bug path straight back to your coding agent, have it add the missing lock or atomic check, write a regression test for that exact sequence and run `check-state-flow` again. When every red box is gone from the generated diagram, you know that specific failure path is closed.
+Once `check-state-flow` draws the red box and explains why the rule broke, you stop guessing.
 
-## What it changed for me
+You hand that exact bug path straight back to your coding agent. Have it add the missing lock or atomic check, write a regression test (an automated test that makes sure the bug cannot come back) and run `check-state-flow` again.
 
-I expected `check-state-flow` to catch mistakes in code that AI wrote for me. What surprised me is how many real bugs it pulled out of existing code that was written long before AI, by people (me included) who were sure it worked.
+When every red box is gone from the generated diagram, you know that failure path is closed.
 
-It also changed how fast I work. I can verify a tricky flow in minutes instead of trying to trace every edge case in my head. That gives me real confidence in what I ship, which means I ship faster too.
+## Copy this into your agent right now
 
-## How check-state-flow works (and why it is not only AI)
+You do not need to learn math-heavy tools or run scripts by hand. Install the skill once, then paste one line into your coding agent:
 
-If you ask an AI to review a pull request for timing bugs, you get a best-effort guess. Sometimes it spots a missing lock. Sometimes it misses a four-step bug and tells you everything looks fine. Relying on AI alone to verify AI-written code repeats the same weakness twice.
+```text
+Check the checkout and inventory flow for timing bugs
+```
 
-`check-state-flow` splits the job into what AI is good at and what a dedicated state-space explorer is good at:
+Swap in whatever matters most in your app: refunds, subscriptions, bookings or webhooks.
 
-1. **AI reads your app.** Your coding agent finds every place that can change an order, payment or booking: endpoints, webhooks, background jobs and admin buttons. It turns those rules into a small state model.
-2. **A bundled state explorer tests every order of events.** Once the model exists, the AI steps back. A small, self-contained state-space explorer bundled in the skill walks every reachable state one step at a time with zero guessing and zero network calls. Give it the same model and it returns the exact same answer every time, always printing the shortest path to a bug.
-3. **The skill generates the SVG and explains every bug.** When a rule breaks, the skill renders the color-coded SVG diagram automatically, explains the bug path in plain English, checks whether that exact sequence reproduces in your real app and writes a regression test for every bug it confirms.
+To install in Claude Code:
+
+```bash
+claude plugin marketplace add svennijhuis/nstack
+claude plugin install nstack@nstack
+```
+
+It also works in Codex, GitHub Copilot and Cursor. All install commands are in the [Nstack README](https://github.com/svennijhuis/nstack).
+
+After you fix a bug or ship a new feature, ask your agent:
+
+```text
+Did my feature break the order flow?
+```
+
+`check-state-flow` tracks which commit and files it checked last time. It reads `git diff`, updates the model for your new code and warns you right away if a new bug slipped in.
+
+## How it works (and why it is not only AI)
+
+If you ask an AI to review a pull request for timing bugs, you get a best-effort guess. Sometimes it spots a missing lock. Sometimes it misses a four-step bug and tells you everything looks fine.
+
+Using AI alone to verify AI-written code repeats the same weakness twice.
+
+`check-state-flow` splits the work into what AI is good at and what a dedicated state explorer is good at:
+
+1. **AI reads your app.** Your coding agent finds every route, webhook, background job and button that can change a record. It turns those rules into a small state model (a compact map of every state and action in that flow).
+2. **A bundled state explorer checks every order of events.** Once the model exists, the AI steps back. A small, self-contained state-space explorer bundled in the skill walks every reachable state one step at a time with zero guessing and zero network calls. Give it the same model and it returns the exact same answer every time.
+3. **The skill draws the SVG and explains every bug.** When a rule breaks, the skill renders the color-coded SVG automatically, explains the bug path in plain English, checks whether it reproduces in your real code and writes a regression test for every confirmed bug.
 
 Out of the box, it checks six everyday rules:
 
@@ -63,41 +91,18 @@ Out of the box, it checks six everyday rules:
 - **Permission checks on every step.** Every route a user can reach checks who is allowed to call it.
 - **No stale reads.** Users never see outdated cached data after an update.
 
-## How to use it in your own repo
+## What it changed for me
 
-You do not need to learn math-heavy verification tools or run scripts by hand. Install the skill, then talk to your coding agent in plain English.
+I expected `check-state-flow` to catch mistakes in code that AI wrote for me. What surprised me is how many real bugs it pulled out of existing code that was written long before AI, by people (me included) who were sure it worked.
 
-**1. Install the skill.** In Claude Code:
+I can now verify a tricky flow in minutes instead of tracing edge cases in my head. That gives me real confidence in what I ship, which means I ship faster too.
 
-```bash
-claude plugin marketplace add svennijhuis/nstack
-claude plugin install nstack@nstack
-```
+The idea of bundling a state checker inside an agent skill and rendering a state chart came from the `statechart` skill in pstack, which I credit in the Nstack repo. I built my own version so I could understand every line of the checker, bake in my six default rules and add automatic `git diff` re-checks so models do not rot.
 
-It also works in Codex, GitHub Copilot and Cursor. All install commands are in the [Nstack README](https://github.com/svennijhuis/nstack).
+## Bottom line
 
-**2. Check one flow.** Open your project and run `/check-state-flow`, or just tell your agent which flow to verify:
+AI writes code fast. That only helps if you can trust what it ships.
 
-```text
-check the order state flow
-```
+How many critical flows in your app has anyone actually checked for timing bugs?
 
-Swap in whatever matters in your app, such as a payment, a subscription or a booking.
-
-**3. Fix what turns red, then re-run after changes.** Most state models rot because nobody updates them after the first sprint. `check-state-flow` tracks which commit and files it checked last time. After you fix a bug or add a feature, just ask:
-
-```text
-did my feature break the order flow?
-```
-
-It checks what changed in `git diff`, updates the model for the new code and tells you right away if a new bug slipped in.
-
-## Why I built my own version
-
-The idea of bundling a state checker inside an agent skill and rendering the result as a state chart came from the `statechart` skill in pstack, which I credit in the Nstack repo. I built my own version in Nstack so I could understand every line of the checker, bake in my six default rules and add automatic `git diff` re-checks so models stay up to date as a repo evolves.
-
-## Try it yourself
-
-`check-state-flow` is open source (MIT) at [github.com/svennijhuis/nstack](https://github.com/svennijhuis/nstack). Install it in your coding agent and point it at the trickiest flow in your app.
-
-Let AI write the code fast. Let a real state explorer catch the edge cases before your users do.
+Install `check-state-flow` from [github.com/svennijhuis/nstack](https://github.com/svennijhuis/nstack), pick the trickiest flow in your repo and run it today.
