@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/json-ld";
 import H1 from "@/components/text/H1";
 import TitleSmall from "@/components/text/title-small";
 import { formatDate, getAllPosts, getPost } from "@/lib/blog";
+import { getPublicImageSize } from "@/lib/image-size";
 import XIcon from "@/public/icons/x-icon";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -62,6 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPost(slug);
   if (!post) notFound();
 
+  const coverSize = post.cover ? getPublicImageSize(post.cover) : null;
   const postUrl = `https://svennijhuis.io/blog/${post.slug}`;
   const postJsonLd = {
     "@context": "https://schema.org",
@@ -104,7 +106,18 @@ export default async function BlogPostPage({ params }: Props) {
           )}
 
           <div className="mx-auto mt-4 max-w-[720px] md:mt-6">
-            {post.cover && (
+            {post.cover && coverSize && (
+              <Image
+                src={post.cover}
+                alt={post.title}
+                width={coverSize.width}
+                height={coverSize.height}
+                priority
+                sizes="(min-width: 768px) 720px, 100vw"
+                className="mb-4 h-auto w-full rounded-2xl"
+              />
+            )}
+            {post.cover && !coverSize && (
               <div className="relative mb-4 aspect-[5/2] w-full overflow-hidden rounded-2xl">
                 <Image
                   src={post.cover}
