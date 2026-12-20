@@ -34,7 +34,7 @@ const WorkExperience: Card[] = [
   {
     title: "Backend Developer, Auto.nl",
     icon: "work",
-    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, plus foundational backend work in Rust. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
+    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, alongside foundational backend work in Rust using Axum and Tokio. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
     subjectArray: [".NET", "C#", "MongoDB", "Azure", "Rust fundamentals"],
   },
   {
@@ -136,8 +136,8 @@ const Skills: Card[] = [
   {
     title: "Rust fundamentals",
     icon: "development",
-    text: "I have a working knowledge of Rust fundamentals. At Auto.nl I did foundational backend work in Rust next to .NET.",
-    subjectArray: ["Rust fundamentals"],
+    text: "I have a working knowledge of Rust fundamentals. At Auto.nl I worked on an Axum backend with Tokio next to .NET.",
+    subjectArray: ["Rust fundamentals", "Axum", "Tokio"],
   },
   {
     title: "TypeScript, Node.js and Python",
