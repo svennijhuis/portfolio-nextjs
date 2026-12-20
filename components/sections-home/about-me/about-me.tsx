@@ -46,11 +46,11 @@ const AboutMe = () => {
             fontWeight="light"
           >
             My day-to-day work is C# and .NET on Azure. At Transavia I build
-            backend applications and APIs for boarding pass, baggage drop-off
-            and Flying Blue. I also apply AI tooling to engineering workflows.
+            high-traffic, customer-facing backend services and APIs on Azure.
+            I also apply AI tooling to engineering workflows.
             <br />
             <br />
-            nstack is my open source set of agent skills, including code
+            Nstack is my open source set of agent skills, including code
             audits, test design and state-flow checks with TLA+, for Claude
             Code, Codex, Cursor and GitHub Copilot. I still use TypeScript,
             React, Next.js, Node.js, NestJS, Express and PHP when a project

@@ -28,7 +28,7 @@ const WorkExperience: Card[] = [
   {
     title: "Backend Developer, Transavia",
     icon: "work",
-    text: "June 2025 to present. I build scalable backend applications and APIs in C# and .NET on Azure for boarding pass, baggage drop-off and Flying Blue. I maintain the Azure resources with Bicep and CI/CD, with a focus on production stability and GDPR-aware delivery. I also apply AI tooling to engineering workflows.",
+    text: "June 2025 to present. I build high-traffic, customer-facing backend services and APIs in C# and .NET on Azure. I maintain the Azure resources with Bicep and CI/CD, with a focus on production stability and GDPR-aware delivery. I also apply AI tooling to engineering workflows.",
     subjectArray: ["C#", ".NET", "Azure", "Bicep", "CI/CD"],
   },
   {
@@ -106,18 +106,18 @@ const Skills: Card[] = [
   {
     title: "C# & .NET",
     icon: "development",
-    text: "C# and .NET are my core stack. At Transavia I build backend applications and APIs on Azure for boarding pass, baggage drop-off and Flying Blue. I maintain those resources with Bicep and CI/CD.",
+    text: "C# and .NET are my core stack. At Transavia I build high-traffic, customer-facing backend services and APIs on Azure. I maintain those resources with Bicep and CI/CD.",
     subjectArray: ["C#", ".NET", "Azure", "Bicep", "MongoDB"],
   },
   {
     title: "AI engineering",
     icon: "development",
-    text: "I apply AI tooling to engineering workflows. I verify agent-written code with TLA+, linting rules and automated tests. nstack is my open source set of agent skills, including code audits, test design and state-flow checks with TLA+, for Claude Code, Codex, Cursor and GitHub Copilot.",
+    text: "I apply AI tooling to engineering workflows. I verify agent-written code with linting rules and automated tests. Nstack is my open source set of agent skills, including code audits, test design and state-flow checks, for Claude Code, Codex, Cursor and GitHub Copilot.",
     subjectArray: [
       "Agentic workflows",
       "MCP",
       "TLA+",
-      "nstack",
+      "Nstack",
       "Agent skills",
     ],
   },
