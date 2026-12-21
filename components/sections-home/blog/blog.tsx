@@ -25,9 +25,9 @@ const Blog = () => {
         <article className="col-span-1">
           <H3 className="max-w-[370px] text-black md:max-w-[485px]">
             <AnimatedTextWord
-              text="Notes from the terminal"
+              text="Notes from me"
               className="mr-1 uppercase"
-              loadingHeight="min-h-[80px] md:min-h-[100px]"
+              loadingHeight="min-h-[40px] md:min-h-[50px]"
             />
           </H3>
           <InViewFadeIn delay={1.3} time={0.8}>

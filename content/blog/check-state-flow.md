@@ -14,19 +14,15 @@ Ordinary unit tests and pull request reviews check the happy path (the normal or
 
 So I built `check-state-flow` in [Nstack](https://github.com/svennijhuis/nstack), my open-source toolkit of skills for AI coding agents. Point your agent at any flow in your app. The skill checks every possible order of events, automatically generates an SVG diagram of every reachable state and explains each bug it finds in plain English.
 
-![SVG flow diagram generated automatically by the check-state-flow skill showing how two customers buying the last item at the same time oversells the stock](/blog/check-state-flow/example-3-last-item-oversell.png)
-
 ## Example 1: Last item in stock, two customers click Buy at once
 
-Look at the diagram above. That is an SVG generated straight by `check-state-flow` for a flow almost every web shop has: the last item in stock.
+Your webshop has 1 item left. Customer 1 and Customer 2 click **Buy** at the exact same moment. Both orders check "Is there still stock? Yes!" before the stock count drops to zero.
 
-Your shop has 1 item left. Customer 1 clicks **Buy**. At the exact same moment Customer 2 clicks **Buy**. Both orders check "Is there still stock? Yes!" before the stock count drops to zero.
+Normal tests pass because they only test one buyer at a time. When both click at once, both orders go through and you sell an item you do not have. Here is the SVG that `check-state-flow` generates automatically for that flow:
 
-If Customer 1 buys first, the item goes to Customer 1. If Customer 2 buys first, the item goes to Customer 2. Normal tests pass every single time.
+![SVG flow diagram generated automatically by the check-state-flow skill showing how two customers buying the last item at the same time oversells the stock](/blog/check-state-flow/example-3-last-item-oversell.png)
 
-When both click at once, both orders go through and your shop sells an item it does not have. The safe paths sit on the left and right. The blue path down the middle shows the exact sequence that lands in the red **Sold twice, only 1 in stock** box, breaking the stock rule (`NeverOversellStock`).
-
-You do not draw this chart yourself. The skill generates the SVG automatically and explains every bug path in plain English.
+The safe paths end in **Sold to Customer 1** or **Sold to Customer 2**. The blue path down the middle lands in the red **Sold twice, only 1 in stock** box, breaking the stock rule (`NeverOversellStock`). You do not draw this chart yourself: the skill generates the SVG and explains the bug path in plain English.
 
 ## Example 2: Customer cancels while the warehouse ships
 
@@ -85,8 +81,6 @@ I expected `check-state-flow` to catch mistakes in code that AI wrote for me. Wh
 
 I can now verify a tricky flow in minutes instead of tracing edge cases in my head. That gives me real confidence in what I ship, which means I ship faster too.
 
-The idea of bundling a state checker inside an agent skill and rendering a state chart came from the `statechart` skill in pstack, which I credit in the Nstack repo. I built my own version so I could understand every line of the checker, bake in my six default rules and add automatic `git diff` re-checks so models do not rot.
-
 ## How to use it
 
 You do not need to learn math-heavy tools or run scripts by hand. Install the skill once, then run it from your coding agent.
@@ -114,7 +108,7 @@ Check the checkout and inventory flow for timing bugs
 
 Swap in whatever matters most in your app: refunds, subscriptions, bookings or webhooks.
 
-**3. Re-check after you finish another feature.** Most state models rot because nobody updates them after the first sprint. `check-state-flow` tracks which commit and files it checked last time. After you fix a bug or finish another feature that touches the same area, ask your agent:
+**3. Re-check after you finish another feature.** Most state models go out of date because nobody updates them after the first sprint. `check-state-flow` tracks which commit and files it checked last time. After you fix a bug or finish another feature that touches the same area, ask your agent:
 
 ```text
 Did my new feature break the order flow?
