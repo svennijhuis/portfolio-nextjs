@@ -16,7 +16,7 @@ So I built `check-state-flow` in [Nstack](https://github.com/svennijhuis/nstack)
 
 ## Example 1: Last item in stock, two customers click Buy at once
 
-Your webshop has 1 item left. Customer 1 and Customer 2 click **Buy** at the exact same moment. Both orders check "Is there still stock? Yes!" before the stock count drops to zero.
+Your webshop has 1 item left. Customer 1 and Customer 2 click **Buy** at the exact same moment. Both orders check whether stock is still available before the stock count drops to zero.
 
 Normal tests pass because they only test one buyer at a time. When both click at once, both orders go through and you sell an item you do not have. Here is the SVG that `check-state-flow` generates automatically for that flow:
 
@@ -26,7 +26,7 @@ The safe paths end in **Sold to Customer 1** or **Sold to Customer 2**. The blue
 
 ## Example 2: Customer cancels while the warehouse ships
 
-The same pattern breaks everyday order flows. A customer has a **Paid** order. Two actions can happen next: the customer clicks **Cancel** for a refund, or the warehouse clicks **Ship**. Both check "Is this order still Paid? Great, go ahead."
+The same pattern breaks everyday order flows. A customer has a **Paid** order. Two actions can happen next: the customer clicks **Cancel** for a refund, or the warehouse clicks **Ship**. Both check whether the order is still **Paid** before running.
 
 When both happen at the same moment, both sides see **Paid** and break the rule that an order can never be both shipped and refunded (`NeverShipAndRefund`). Here is the SVG that `check-state-flow` generates for that flow:
 
@@ -38,15 +38,15 @@ The two safe paths sit on the sides. The blue path runs straight into the red **
 
 A customer clicks **Pay** on an unpaid checkout. Their phone connection stalls for a second, so the app or the customer retries **Pay** while the first payment is still running.
 
-If your code only checks "Is this checkout still unpaid?", both attempts see **Unpaid** and both charge the card, breaking the rule that a checkout can only be charged once (`NeverChargeTwice`):
+If your code only checks whether the checkout is still unpaid, both attempts see **Unpaid** and both charge the card, breaking the rule that a checkout can only be charged once (`NeverChargeTwice`):
 
 ![SVG flow diagram generated automatically by the check-state-flow skill showing how a payment retry on a slow connection leads to a double charge](/blog/check-state-flow/example-2-double-charge.png)
 
-The safe path on the left ends cleanly in **Paid once**. The blue path on the right shows how a single retry turns an ordinary checkout into **Charged twice** and an angry support ticket.
+The safe path on the left ends in **Paid once**. The blue path on the right shows how a single retry ends in **Charged twice**.
 
 ## Once you can see the bug, you can fix it
 
-Timing bugs are hard to fix when they are buried across five files and nobody can picture how they happen.
+Timing bugs are hard to fix when they span several files and are hard to trace by hand.
 
 Once `check-state-flow` draws the red box and explains why the rule broke, you stop guessing.
 
