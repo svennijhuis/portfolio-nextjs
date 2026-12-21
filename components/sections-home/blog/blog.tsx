@@ -17,7 +17,7 @@ const Blog = () => {
   const hasMore = posts.length > MAX_ON_HOME;
 
   return (
-    <section id="blog" className="bg-gray py-8 md:py-12">
+    <section id="blog" className="scroll-mt-8 bg-gray py-8 md:scroll-mt-12 md:py-12">
       <div className="container grid grid-cols-1 md:grid-cols-2 md:gap-5">
         <article className="col-span-1">
           <TitleSmall className="mb-2">Blog</TitleSmall>
@@ -25,11 +25,9 @@ const Blog = () => {
         <article className="col-span-1">
           <H3 className="max-w-[370px] text-black md:max-w-[485px]">
             <AnimatedTextWord
-              text="Notes from the terminal"
+              text="Notes from me"
               className="mr-1 uppercase"
-              darkWords={[true, true, false, false]}
-              marginView="-30% 0% -25% 0%"
-              loadingHeight="min-h-[80px] md:min-h-[100px]"
+              loadingHeight="min-h-[40px] md:min-h-[50px]"
             />
           </H3>
           <InViewFadeIn delay={1.3} time={0.8}>

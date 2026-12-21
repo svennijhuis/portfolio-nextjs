@@ -33,15 +33,11 @@ const child: Variants = {
   },
 };
 
-/** The root margin accepted by `useInView`, e.g. "-30% 0% -25% 0%". */
-type MarginView = NonNullable<Parameters<typeof useInView>[1]>["margin"];
-
 interface AnimatedTextWordProps {
   text: string;
   className?: string;
   darkWords?: boolean[];
   loadingHeight?: string;
-  marginView: MarginView;
 }
 
 const AnimatedTextWord = ({
@@ -49,10 +45,15 @@ const AnimatedTextWord = ({
   className,
   darkWords,
   loadingHeight,
-  marginView,
 }: AnimatedTextWordProps) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: marginView });
+  // Trigger as soon as the heading enters the viewport. Large negative
+  // margins left titles such as the blog heading invisible after a jump
+  // to the section, especially on a phone.
+  const isInView = useInView(ref, {
+    once: true,
+    margin: "0px 0px -8% 0px",
+  });
   const words = text?.split(" ");
 
   if (!isInView) {

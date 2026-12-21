@@ -62,7 +62,7 @@ const Work = () => {
       viewUrl: "https://daysix.nl",
       nameUrl: "Day Six",
       text: "I contributed to building the single page with attention to detail. I created this website on behalf of ",
-      tech: ["PHP", "Tailwind CSS", "GSAP"],
+      tech: ["Tailwind CSS", "GSAP"],
       urlProject: "https://amperebezorgt.nl",
     },
   ];
@@ -79,7 +79,6 @@ const Work = () => {
               text="My work in Web Development"
               className="mr-1 uppercase"
               darkWords={[true, true, false, false]}
-              marginView="-30% 0% -25% 0%"
               loadingHeight="min-h-[80px] md:min-h-[100px]"
             />
           </H3>
