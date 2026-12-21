@@ -62,7 +62,7 @@ const Work = () => {
       viewUrl: "https://daysix.nl",
       nameUrl: "Day Six",
       text: "I contributed to building the single page with attention to detail. I created this website on behalf of ",
-      tech: ["PHP", "Tailwind CSS", "GSAP"],
+      tech: ["Tailwind CSS", "GSAP"],
       urlProject: "https://amperebezorgt.nl",
     },
   ];

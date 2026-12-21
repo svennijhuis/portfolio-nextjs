@@ -53,8 +53,8 @@ const AboutMe = () => {
             Nstack is my open source set of agent skills, including code
             audits, test design and state-flow checks with TLA+, for Claude
             Code, Codex, Cursor and GitHub Copilot. I still use TypeScript,
-            React, Next.js, Node.js, NestJS, Express and PHP when a project
-            needs them.
+            React, Next.js, Node.js and NestJS when a project
+            needs them. I have a working knowledge of Rust (Axum and Tokio).
             <br />
             <br />
             I have run 4 marathons. I play tennis. High-level competitive

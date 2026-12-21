@@ -34,8 +34,8 @@ const WorkExperience: Card[] = [
   {
     title: "Backend Developer, Auto.nl",
     icon: "work",
-    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, alongside foundational backend work in Rust using Axum and Tokio. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
-    subjectArray: [".NET", "C#", "MongoDB", "Azure", "Rust fundamentals"],
+    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, alongside backend work in Rust with Axum and Tokio. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
+    subjectArray: [".NET", "C#", "MongoDB", "Azure", "Rust"],
   },
   {
     title: "Frontend Developer, Auto.nl",
@@ -134,16 +134,16 @@ const Skills: Card[] = [
     ],
   },
   {
-    title: "Rust fundamentals",
+    title: "Rust",
     icon: "development",
-    text: "I have a working knowledge of Rust fundamentals. At Auto.nl I worked on an Axum backend with Tokio next to .NET.",
-    subjectArray: ["Rust fundamentals", "Axum", "Tokio"],
+    text: "I have a working knowledge of Rust. At Auto.nl I did backend work in Rust with Axum and Tokio next to .NET.",
+    subjectArray: ["Rust", "Axum", "Tokio"],
   },
   {
     title: "TypeScript, Node.js and Python",
     icon: "development",
-    text: "I use TypeScript and Node.js for APIs, tooling and automation. I have also used Express, NestJS and Python.",
-    subjectArray: ["TypeScript", "Node.js", "Python", "Express", "NestJS"],
+    text: "I use TypeScript and Node.js for APIs, tooling and automation. I have also used NestJS and Python.",
+    subjectArray: ["TypeScript", "Node.js", "Python", "NestJS"],
   },
   {
     title: "React & Next.js",
@@ -152,10 +152,10 @@ const Skills: Card[] = [
     subjectArray: ["React.js", "Next.js", "Tailwind CSS"],
   },
   {
-    title: "PHP & WordPress",
+    title: "WordPress",
     icon: "development",
-    text: "I have used PHP for WordPress themes and plugins, including client work at Day Six.",
-    subjectArray: ["PHP", "WordPress"],
+    text: "I have built WordPress themes and plugins, including client work at Day Six.",
+    subjectArray: ["WordPress"],
   },
 ];
 
