@@ -10,7 +10,7 @@ AI coding agents can write a feature, its database changes and its tests in minu
 
 Trusting that code before real users hit it is the hard part.
 
-Ordinary unit tests and pull request reviews check the happy path (the normal order where everything goes right). They miss timing bugs, where two normal actions happen in an unlucky order.
+Unit tests and pull request reviews check the happy path (the normal order where everything goes right). They miss timing bugs, where two normal actions happen in an unlucky order.
 
 So I built `check-state-flow` in [Nstack](https://github.com/svennijhuis/nstack), my open-source toolkit of skills for AI coding agents. Point your agent at any flow in your app. The skill checks every possible order of events, automatically generates an SVG diagram of every reachable state and explains each bug it finds in plain English.
 
