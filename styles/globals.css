@@ -121,6 +121,9 @@
     background: #1b1d1e;
     border-radius: 16px;
     padding: 20px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .blog-prose :where(figure[data-rehype-pretty-code-figure]) {
     margin: 1.5em 0;

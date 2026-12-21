@@ -28,38 +28,38 @@ const WorkExperience: Card[] = [
   {
     title: "Backend Developer, Transavia",
     icon: "work",
-    text: "June 2025 to present. I build backend services and APIs in C# and .NET on Azure for boarding pass, baggage drop-off and Flying Blue. I maintain the Azure resources with Bicep and CI/CD. I also work on GitHub agentic workflows, an internal plugin marketplace for AI agents, AI demos and the AI guild.",
+    text: "June 2025 to present. I build high-traffic, customer-facing backend services and APIs in C# and .NET on Azure. I maintain the Azure resources with Bicep and CI/CD, with a focus on production stability and GDPR-aware delivery. I also apply AI tooling to engineering workflows.",
     subjectArray: ["C#", ".NET", "Azure", "Bicep", "CI/CD"],
   },
   {
     title: "Backend Developer, Auto.nl",
     icon: "work",
-    text: "From September 2024 to May 2025, at Auto.nl (Louwman Group), I built microservices and Azure workloads in .NET and Rust, with MongoDB. I mentored frontend developers.",
-    subjectArray: [".NET", "C#", "Rust", "MongoDB", "Azure"],
+    text: "September 2024 to May 2025. I built and maintained scalable backend microservices and Azure workloads in .NET (C#) with MongoDB, alongside backend work in Rust with Axum and Tokio. I owned key backend services in production, focused on reliability, scalability and system stability. I mentored frontend developers across the stack.",
+    subjectArray: [".NET", "C#", "MongoDB", "Azure", "Rust"],
   },
   {
     title: "Frontend Developer, Auto.nl",
     icon: "work",
-    text: "From February 2024 to September 2024 I took over the Apollo GraphQL backend and the React client after my supervisor left, and I delivered features.",
+    text: "February 2024 to September 2024. I took over the Apollo GraphQL backend and the React client after my supervisor left. I delivered backend and frontend features.",
     subjectArray: ["React.js", "Apollo", "GraphQL"],
   },
   {
-    title: "Frontend internship, Auto.nl",
+    title: "Frontend Developer (Internship), Auto.nl",
     icon: "work",
-    text: "From September 2023 to February 2024 I worked on a React client with Apollo GraphQL, took part in code reviews and Scrum, and shipped TypeScript features.",
+    text: "September 2023 to February 2024. I worked on a React client with Apollo GraphQL. I took part in code reviews and Scrum. I shipped TypeScript features in a hybrid setup.",
     subjectArray: ["React.js", "GraphQL", "TypeScript"],
   },
   {
-    title: "Frontend internship, Louwman ICT",
+    title: "Frontend Developer (Internship), Louwman ICT Services",
     icon: "work",
-    text: "From January 2022 to July 2022 I built web apps with React and Gutenberg blocks, and reusable components.",
+    text: "January 2022 to July 2022. I built web apps with React and Gutenberg, plus reusable components for scalability.",
     subjectArray: ["React.js", "Gutenberg", "WordPress"],
   },
   {
-    title: "Full stack developer, Day Six",
+    title: "Full Stack Developer, Day Six",
     icon: "work",
-    text: "From April 2021 to March 2024 I built custom webshops and dashboards with Next.js, WordPress and Node.js. I sat with clients and worked the product out on paper.",
-    subjectArray: ["Next.js", "WordPress", "Node.js", "PHP"],
+    text: "April 2021 to March 2024. I built custom e-commerce webshops and dashboards with Next.js, WordPress and Node.js, including REST APIs, authentication flows and product filtering. I built Node.js tooling and automation plus reusable components. I worked directly with clients on technical requirements.",
+    subjectArray: ["Next.js", "WordPress", "Node.js", "REST APIs"],
   },
   {
     title: "Competitive cycling",
@@ -71,27 +71,27 @@ const WorkExperience: Card[] = [
 
 const School: Card[] = [
   {
-    title: "Bachelor, Communication and Multimedia Design",
+    title: "Bachelor's, Communication and Multimedia Design",
     icon: "grid",
-    text: "From September 2020 to June 2024 I studied Communication and Multimedia Design at the Hogeschool van Amsterdam. Front-end and back-end, with a focus on architecture. Two technical internships.",
+    text: "September 2020 to June 2024 at the Hogeschool van Amsterdam. Front-end and back-end, specialised in architecture. Two technical internships.",
     subjectArray: ["HvA", "Front-end", "Back-end"],
   },
   {
-    title: "Minor Blockchain Development",
+    title: "Minor, Blockchain Development",
     icon: "grid",
-    text: "From February 2023 to July 2023. Solidity, NestJS, Node.js and Docker. I built the backend of an app that checks smart contracts, with NestJS, MySQL and Docker.",
+    text: "February 2023 to July 2023. Solidity, NestJS, Node.js and Docker.",
     subjectArray: ["Solidity", "NestJS", "Node.js", "Docker"],
   },
   {
-    title: "Minor Information Design",
+    title: "Minor, Information Design",
     icon: "grid",
-    text: "From September 2022 to February 2023 at the Hogeschool van Amsterdam. React and D3.js for data visualization.",
+    text: "September 2022 to February 2023 at the Hogeschool van Amsterdam. React and D3.js for data visualization.",
     subjectArray: ["React.js", "D3.js"],
   },
   {
-    title: "Marketing and Communication",
+    title: "Marketing and communication",
     icon: "grid",
-    text: "From 2016 to 2019 at the Johan Cruyff College. Marketing and communication.",
+    text: "2016 to 2019 at Johan Cruyff College Amsterdam. Marketing and communication.",
     subjectArray: ["Marketing", "Communication"],
   },
   {
@@ -106,32 +106,44 @@ const Skills: Card[] = [
   {
     title: "C# & .NET",
     icon: "development",
-    text: "C# and .NET are what I use most. At Transavia I build backend services and APIs on Azure, and I maintain those resources with Bicep and CI/CD.",
-    subjectArray: ["C#", ".NET", "Azure", "Bicep", "CI/CD"],
+    text: "C# and .NET are my core stack. At Transavia I build high-traffic, customer-facing backend services and APIs on Azure. I maintain those resources with Bicep and CI/CD.",
+    subjectArray: ["C#", ".NET", "Azure", "Bicep", "MongoDB"],
   },
   {
     title: "AI engineering",
     icon: "development",
-    text: "At Transavia I build GitHub agentic workflow templates on custom self-hosted runners, and an internal marketplace for AI providers, skills and agents. I work on MCP servers and context engineering, give AI demos, and help organise the AI guild. In my own projects, agents build in cloud environments and I design and review. nstack is my open source agent skills. It works in Claude Code, Codex, Cursor and GitHub Copilot.",
+    text: "I apply AI tooling to engineering workflows. I verify agent-written code with linting rules and automated tests. Nstack is my open source set of agent skills, including code audits, test design and state-flow checks, for Claude Code, Codex, Cursor and GitHub Copilot.",
     subjectArray: [
       "Agentic workflows",
       "MCP",
-      "nstack",
-      "Context engineering",
+      "TLA+",
+      "Nstack",
+      "Agent skills",
+    ],
+  },
+  {
+    title: "AI tools and model APIs",
+    icon: "development",
+    text: "I use GitHub Copilot, Claude Code, Grok Bot, Codex and GitHub agentic workflows. For automation I call the Claude API, Gemini API and OpenAI API.",
+    subjectArray: [
       "GitHub Copilot",
+      "Claude Code",
+      "Grok Bot",
+      "Codex",
+      "Model APIs",
     ],
   },
   {
     title: "Rust",
     icon: "development",
-    text: "I used Rust at Auto.nl from September 2024 to May 2025, next to .NET, for microservices and APIs with MongoDB.",
-    subjectArray: ["Rust", "Axum", "Tokio", "MongoDB"],
+    text: "I have a working knowledge of Rust. At Auto.nl I did backend work in Rust with Axum and Tokio next to .NET.",
+    subjectArray: ["Rust", "Axum", "Tokio"],
   },
   {
-    title: "Express & NestJS",
+    title: "TypeScript, Node.js and Python",
     icon: "development",
-    text: "I have used Express and NestJS to build APIs, mostly in earlier work and during my studies.",
-    subjectArray: ["Express", "NestJS", "Node.js"],
+    text: "I use TypeScript and Node.js for APIs, tooling and automation. I have also used NestJS and Python.",
+    subjectArray: ["TypeScript", "Node.js", "Python", "NestJS"],
   },
   {
     title: "React & Next.js",
@@ -140,10 +152,10 @@ const Skills: Card[] = [
     subjectArray: ["React.js", "Next.js", "Tailwind CSS"],
   },
   {
-    title: "PHP & WordPress",
+    title: "WordPress",
     icon: "development",
-    text: "I have used PHP for WordPress themes and plugins, including client work at Day Six.",
-    subjectArray: ["PHP", "WordPress"],
+    text: "I have built WordPress themes and plugins, including client work at Day Six.",
+    subjectArray: ["WordPress"],
   },
 ];
 
@@ -170,7 +182,6 @@ const Experience = () => {
                   text="Skills, Experience, Education"
                   className="mr-1 uppercase"
                   darkWords={[false, true, false]}
-                  marginView="-30% 0% -25% 0%"
                   loadingHeight="min-h-[80px] md:min-h-[100px]"
                 />
               </H3>
@@ -180,8 +191,8 @@ const Experience = () => {
                 color="white"
                 fontWeight="light"
               >
-                C# and .NET on Azure, AI engineering next to that, and the
-                jobs and studies behind it.
+                C# and .NET on Azure, with AI engineering next to that. The
+                jobs and studies behind it are listed here.
               </Paragraph>
               <div className="flex flex-wrap gap-2">
                 <ButtonStyling
@@ -245,7 +256,7 @@ const Experience = () => {
               >
                 {item.subjectArray.map((subject, index: number) => (
                   <span
-                    className="flex rounded-3xl border-[1px] border-black px-1 py-[2px] text-12 font-normal text-black"
+                    className="flex rounded-3xl border-[1px] border-black px-1 py-[2px] text-14 font-normal text-black md:text-12"
                     key={index}
                   >
                     {subject}

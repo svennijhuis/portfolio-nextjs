@@ -11,7 +11,7 @@ When I work with agents, my code is my documentation. An agent learns how a repo
 
 So a bad pattern spreads. The agent reuses it in the next feature, and soon it is all over the code. Then you are stuck rewriting it or re-prompting every session.
 
-[align-code](https://github.com/svennijhuis/nstack/tree/main/skills/align-code) is a skill in my nstack skill repo that tries to stop this. It finds every place the code does one thing in more than one way, lets you pick one way and rewrites the code to match. It is experimental and I am still improving it, but it already helps a lot.
+[align-code](https://github.com/svennijhuis/nstack/tree/main/skills/align-code) is a skill in my Nstack skill repo that tries to stop this. It finds every place the code does one thing in more than one way, lets you pick one way and rewrites the code to match. It is experimental and I am still improving it, but it already helps a lot.
 
 ## What it does
 
@@ -78,7 +78,7 @@ Many standards can't be a lint rule, like where a check belongs or how a module 
 
 ## Install
 
-Clone nstack and copy the contents of `skills/` into your agent's skills folder, for example `cp -R nstack/skills/* ~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor. Create the folder first if it does not exist. Codex and GitHub Copilot work too. Then say "set up nstack" to pull in the external skills.
+Clone Nstack and copy the contents of `skills/` into your agent's skills folder, for example `cp -R nstack/skills/* ~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor. Create the folder first if it does not exist. Codex and GitHub Copilot work too. Then say "set up Nstack" to pull in the external skills.
 
 My next article will likely cover comment-root-cause, the skill that asks why a comment is there and fixes the root cause when it covers a shortcut.
 

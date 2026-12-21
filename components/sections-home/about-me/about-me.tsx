@@ -21,7 +21,7 @@ const AboutMe = () => {
             src={ImageProfile}
             width={150}
             height={150}
-            alt=""
+            alt="Sven Nijhuis"
           />
         </InViewFadeIn>
         <RotateOnScroll className="absolute bottom-[-100px] left-[-100px] -z-[2] h-[250px] w-[250px] opacity-20 md:h-[375px] md:w-[375px]">
@@ -45,25 +45,24 @@ const AboutMe = () => {
             color="black"
             fontWeight="light"
           >
-            My day-to-day work is C# and .NET on Azure. I also build GitHub
-            agentic workflow templates on custom self-hosted runners, and an
-            internal plugin marketplace for AI providers, skills and agents. I
-            work with MCP servers and context engineering. In my own projects,
-            agents build in cloud environments. I design the work and review
-            what they produce. nstack is my open source set of agent skills. It
-            works in Claude Code, Codex, Cursor and GitHub Copilot.
+            My day-to-day work is C# and .NET on Azure. At Transavia I build
+            high-traffic, customer-facing backend services and APIs on Azure.
+            I also apply AI tooling to engineering workflows.
             <br />
             <br />
-            I still use TypeScript, React, Next.js, Node.js, NestJS, Express
-            and PHP when a project needs them.
+            Nstack is my open source set of agent skills, including code
+            audits, test design and state-flow checks with TLA+, for Claude
+            Code, Codex, Cursor and GitHub Copilot. I still use TypeScript,
+            React, Next.js, Node.js and NestJS when a project
+            needs them. I have a working knowledge of Rust (Axum and Tokio).
             <br />
             <br />
-            I have run 4 marathons, and I play tennis. High-level competitive
-            cycling taught me discipline, perseverance, and clear communication
+            I have run 4 marathons. I play tennis. High-level competitive
+            cycling taught me discipline, perseverance and clear communication
             under pressure.
           </Paragraph>
-          <LinkStyling href="/#work" icon="arrow" iconHover="eye" color="gray">
-            See my work
+          <LinkStyling href="/#blog" icon="arrow" iconHover="eye" color="gray">
+            Read the blog
           </LinkStyling>
         </InViewFadeIn>
       </article>

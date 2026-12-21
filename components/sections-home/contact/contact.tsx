@@ -17,8 +17,6 @@ const Contact = () => {
             <AnimatedTextWord
               text="Let's Connect!"
               className="mr-1 uppercase"
-              darkWords={[false, true]}
-              marginView="-30% 0% -25% 0%"
               loadingHeight="min-h-[40px] md:min-h-[50px]"
             />
           </H3>
@@ -30,8 +28,8 @@ const Contact = () => {
               fontWeight="light"
             >
               I'm always interested in new opportunities and collaborations.
-              Don't hesitate to get in touch with me by e-mail or connect with
-              me on LinkedIn. I look forward to hear from you!
+              Get in touch by e-mail or connect with me on LinkedIn. I look
+              forward to hearing from you.
             </Paragraph>
             <div className="mt-2 flex flex-wrap gap-2 md:mt-3 ">
               <LinkStyling
